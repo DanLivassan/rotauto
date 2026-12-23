@@ -25,6 +25,8 @@ Siga o [fluxo de branches e pull requests](AGENTS.md). Comece pela entrega 01. N
 
 **Resultado de P01.** FastAPI serve a carteira sintética, calcula os indicadores e aplica busca, filtro e paginação. O portal consome a API via Next.js. Os 12 testes Pytest, a checagem TypeScript, o build e a execução via Compose passaram. Em Chromium, foram verificados o dashboard, a listagem, o filtro, a paginação e a recuperação após uma falha de consulta. A persistência entra em P02.
 
+**Resultado de P02.** O formulário registra apólice, segurado, condutor, veículo, data, cidade, local e relato. O PostgreSQL mantém o cadastro e alimenta a listagem e o dashboard. Os 18 testes Pytest em PostgreSQL cobrem migração, validação, consulta e reenvio concorrente. A checagem TypeScript e o build passaram. Em Chromium, o cadastro foi validado em tela de 390 px e permaneceu disponível após a recriação dos serviços do Compose com o mesmo volume. A área de análise detalhada está prevista para P05.
+
 ## Trilha do laboratório
 
 | Etapa e objetivo | Problema e recorte | Verificação | Commit sugerido |

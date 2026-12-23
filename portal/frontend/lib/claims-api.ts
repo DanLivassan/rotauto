@@ -1,14 +1,15 @@
 type Endpoint = "claims" | "dashboard";
 
-export function fetchClaimsApi(endpoint: Endpoint, query = "", signal?: AbortSignal) {
+export function fetchClaimsApi(endpoint: Endpoint, query = "", init: RequestInit = {}) {
   const baseUrl = process.env.CLAIMS_API_URL ?? "http://127.0.0.1:8000";
   const url = new URL(`/${endpoint}`, baseUrl);
   url.search = query;
   const timeout = AbortSignal.timeout(5000);
 
   return fetch(url, {
+    ...init,
     cache: "no-store",
-    signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
+    signal: init.signal ? AbortSignal.any([timeout, init.signal]) : timeout,
   });
 }
 

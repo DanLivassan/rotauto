@@ -145,3 +145,27 @@ tbody tr:hover { @apply bg-[#f8fbfb]; }
   .metrics { @apply gap-2.5; }
   .section-heading { @apply px-4; }
 }
+
+.primary-button {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#075b53] disabled:cursor-wait disabled:opacity-70;
+  background-color: var(--accent);
+}
+
+.registration-form { @apply grid max-w-3xl gap-5; }
+.registration-section { @apply min-w-0 px-5 pt-2 pb-5; }
+.registration-section legend { @apply px-2 text-base font-bold; }
+.registration-grid { @apply grid grid-cols-1 gap-4 sm:grid-cols-2; }
+.registration-field label { @apply mb-1.5 block text-sm font-semibold; }
+.registration-field input, .registration-field textarea {
+  @apply w-full min-w-0 rounded-lg border bg-white px-3 py-2 text-sm;
+  border-color: #bccbd0;
+}
+.registration-field [aria-invalid="true"] { @apply border-[#a34a59]; }
+.registration-field small { @apply mt-1 block text-xs; color: var(--muted); }
+.registration-actions { @apply flex flex-wrap justify-end gap-2; }
+.registration-feedback { @apply rounded-lg border border-[#f0c8d0] bg-[#fbeaed] px-4 py-3 text-[#91384b]; }
+.registration-success { @apply mb-4 rounded-lg border border-[#beddd2] bg-[#e3f5ec] px-4 py-3 text-sm text-[#1b684f]; }
+
+@media (max-width: 580px) {
+  .registration-section { @apply px-3; }
+}
