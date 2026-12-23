@@ -1,0 +1,242 @@
+[
+  {
+    "id": "SIN-2026-0024",
+    "insured": "Marina Costa",
+    "vehicle": "Hyundai HB20",
+    "city": "Salvador, BA",
+    "received_at": "2026-12-18",
+    "status": "UnderAnalysis",
+    "repair_cents": 648000,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0023",
+    "insured": "Rafael Almeida",
+    "vehicle": "Fiat Pulse",
+    "city": "Recife, PE",
+    "received_at": "2026-12-18",
+    "status": "PendingDocumentation",
+    "repair_cents": null,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0022",
+    "insured": "Clara Mendes",
+    "vehicle": "Toyota Corolla",
+    "city": "Belo Horizonte, MG",
+    "received_at": "2026-12-18",
+    "status": "HumanReview",
+    "repair_cents": 1245000,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0021",
+    "insured": "André Ribeiro",
+    "vehicle": "Honda City",
+    "city": "Curitiba, PR",
+    "received_at": "2026-12-18",
+    "status": "Received",
+    "repair_cents": 375000,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0020",
+    "insured": "Lívia Santos",
+    "vehicle": "Volkswagen Polo",
+    "city": "Salvador, BA",
+    "received_at": "2026-12-18",
+    "status": "Approved",
+    "repair_cents": 528050,
+    "analysis_minutes": 122
+  },
+  {
+    "id": "SIN-2026-0019",
+    "insured": "Bruno Lopes",
+    "vehicle": "Chevrolet Onix",
+    "city": "São Paulo, SP",
+    "received_at": "2026-12-18",
+    "status": "UnderAnalysis",
+    "repair_cents": 742060,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0018",
+    "insured": "Camila Rocha",
+    "vehicle": "Renault Kwid",
+    "city": "São Paulo, SP",
+    "received_at": "2026-12-18",
+    "status": "Received",
+    "repair_cents": null,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0017",
+    "insured": "Felipe Martins",
+    "vehicle": "Jeep Renegade",
+    "city": "Curitiba, PR",
+    "received_at": "2026-12-17",
+    "status": "HumanReview",
+    "repair_cents": 852500,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0016",
+    "insured": "Paula Lima",
+    "vehicle": "Nissan Kicks",
+    "city": "Fortaleza, CE",
+    "received_at": "2026-12-17",
+    "status": "PendingDocumentation",
+    "repair_cents": 466000,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0015",
+    "insured": "Diego Pires",
+    "vehicle": "Fiat Argo",
+    "city": "Belo Horizonte, MG",
+    "received_at": "2026-12-17",
+    "status": "Received",
+    "repair_cents": null,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0014",
+    "insured": "Ana Neves",
+    "vehicle": "Honda Fit",
+    "city": "Campinas, SP",
+    "received_at": "2026-12-16",
+    "status": "Approved",
+    "repair_cents": 297900,
+    "analysis_minutes": 115
+  },
+  {
+    "id": "SIN-2026-0013",
+    "insured": "Tiago Ramos",
+    "vehicle": "Hyundai Creta",
+    "city": "Recife, PE",
+    "received_at": "2026-12-16",
+    "status": "UnderAnalysis",
+    "repair_cents": 915000,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0012",
+    "insured": "Alice Vieira",
+    "vehicle": "Toyota Yaris",
+    "city": "Natal, RN",
+    "received_at": "2026-12-16",
+    "status": "Received",
+    "repair_cents": 621000,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0011",
+    "insured": "João Freitas",
+    "vehicle": "Ford Ka",
+    "city": "Salvador, BA",
+    "received_at": "2026-12-16",
+    "status": "Rejected",
+    "repair_cents": 399000,
+    "analysis_minutes": 162
+  },
+  {
+    "id": "SIN-2026-0010",
+    "insured": "Júlia Campos",
+    "vehicle": "Peugeot 208",
+    "city": "São Paulo, SP",
+    "received_at": "2026-12-16",
+    "status": "Approved",
+    "repair_cents": 573000,
+    "analysis_minutes": 140
+  },
+  {
+    "id": "SIN-2026-0009",
+    "insured": "Lucas Teixeira",
+    "vehicle": "Volkswagen T-Cross",
+    "city": "Fortaleza, CE",
+    "received_at": "2026-12-15",
+    "status": "UnderAnalysis",
+    "repair_cents": 790000,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0008",
+    "insured": "Helena Barros",
+    "vehicle": "Fiat Mobi",
+    "city": "Curitiba, PR",
+    "received_at": "2026-12-15",
+    "status": "Received",
+    "repair_cents": 295000,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0007",
+    "insured": "Gabriel Dias",
+    "vehicle": "Chevrolet Tracker",
+    "city": "Porto Alegre, RS",
+    "received_at": "2026-12-14",
+    "status": "HumanReview",
+    "repair_cents": 1124000,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0006",
+    "insured": "Isabela Duarte",
+    "vehicle": "Honda HR-V",
+    "city": "Salvador, BA",
+    "received_at": "2026-12-14",
+    "status": "Approved",
+    "repair_cents": 846000,
+    "analysis_minutes": 170
+  },
+  {
+    "id": "SIN-2026-0005",
+    "insured": "Mateus Fernandes",
+    "vehicle": "Ford Fiesta",
+    "city": "Campinas, SP",
+    "received_at": "2026-12-14",
+    "status": "PendingDocumentation",
+    "repair_cents": null,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0004",
+    "insured": "Sofia Moreira",
+    "vehicle": "Volkswagen Nivus",
+    "city": "Recife, PE",
+    "received_at": "2026-12-14",
+    "status": "UnderAnalysis",
+    "repair_cents": 671000,
+    "analysis_minutes": null
+  },
+  {
+    "id": "SIN-2026-0003",
+    "insured": "Pedro Azevedo",
+    "vehicle": "Nissan Versa",
+    "city": "Natal, RN",
+    "received_at": "2026-12-13",
+    "status": "Approved",
+    "repair_cents": 331500,
+    "analysis_minutes": 138
+  },
+  {
+    "id": "SIN-2026-0002",
+    "insured": "Beatriz Nunes",
+    "vehicle": "Toyota Etios",
+    "city": "Curitiba, PR",
+    "received_at": "2026-12-13",
+    "status": "Rejected",
+    "repair_cents": 430000,
+    "analysis_minutes": 175
+  },
+  {
+    "id": "SIN-2026-0001",
+    "insured": "Eduardo Silva",
+    "vehicle": "Chevrolet Spin",
+    "city": "Porto Alegre, RS",
+    "received_at": "2026-12-12",
+    "status": "Received",
+    "repair_cents": 524000,
+    "analysis_minutes": null
+  }
+]

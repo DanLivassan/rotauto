@@ -2,7 +2,7 @@
 
 Cada linha representa um commit proposto. Antes de editar, apresente o problema, o objetivo e o recorte. Implemente a menor mudança verificável, execute as checagens indicadas e registre resultados e limitações. Apresente a mensagem de commit para aprovação. Cada commit e o avanço à próxima etapa dependem da autorização do usuário.
 
-Comece pela entrega 01. Nas trilhas seguintes, execute as etapas em ordem dentro de cada trilha e respeite as dependências entre elas. Inicie a API do portal quando o fluxo de consulta for aprovado. A promoção depende da avaliação final do laboratório e dos fluxos de revisão humana do portal.
+Siga o [fluxo de branches e pull requests](AGENTS.md). Comece pela entrega 01. Nas trilhas seguintes, execute as etapas em ordem dentro de cada trilha e respeite as dependências entre elas. Inicie a API do portal quando o fluxo de consulta for aprovado. A promoção depende da avaliação final do laboratório e dos fluxos de revisão humana do portal.
 
 ## Fundação
 
@@ -10,7 +10,7 @@ Comece pela entrega 01. Nas trilhas seguintes, execute as etapas em ordem dentro
 | --- | --- | --- | --- |
 | 01 · Validar a experiência inicial | Criar monorepo, dashboard, listagem com mocks, estrutura do lab, documentação e manifesto de fontes | Build, TypeScript, Compose e navegação desktop/mobile | `feat(portal): scaffold monorepo and mock claims dashboard` |
 
-**Resultado de 01.** Build, verificação de tipos e execução via Compose concluídos. Em Chromium, foram verificados os indicadores, a navegação, a busca sem acentos, o filtro de status, a paginação, a operação por teclado e o layout em 360 px. Os 24 registros são fixos e pertencem à demonstração do portal. A etapa aguarda autorização para commit.
+**Resultado de 01.** Build, verificação de tipos e execução via Compose concluídos. Em Chromium, foram verificados os indicadores, a navegação, a busca sem acentos, o filtro de status, a paginação, a operação por teclado e o layout em 360 px. Os 24 registros são fixos e pertencem à demonstração do portal. O marco foi publicado no commit `468fcf2`.
 
 ## Trilha do portal
 
@@ -22,6 +22,8 @@ Comece pela entrega 01. Nas trilhas seguintes, execute as etapas em ordem dentro
 | P04 · Detalhar orçamentos | Registrar itens da oficina com quantidade e preço, exibindo total e divergências de soma | Testar arredondamento, itens inválidos e total | `feat(portal): capture itemized workshop estimates` |
 | P05 · Montar a área de análise | Reunir dados, contrato, imagens, documentos, orçamento e checklist com inconsistências em uma visão de trabalho | Abrir casos completos e incompletos em desktop e mobile | `feat(portal): add claims review workspace` |
 | P06 · Registrar parecer e histórico | Aplicar transições de status com ator autorizado, justificativa e histórico auditável | Testar transições concorrentes e autorização de aprovação ou rejeição | `feat(portal): enforce audited human claim decisions` |
+
+**Resultado de P01.** FastAPI serve a carteira sintética, calcula os indicadores e aplica busca, filtro e paginação. O portal consome a API via Next.js. Os 12 testes Pytest, a checagem TypeScript, o build e a execução via Compose passaram. Em Chromium, foram verificados o dashboard, a listagem, o filtro, a paginação e a recuperação após uma falha de consulta. A persistência entra em P02.
 
 ## Trilha do laboratório
 

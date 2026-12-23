@@ -1,30 +1,29 @@
 import { ArrowRight, CalendarDays, ClipboardList, Clock3, FileClock, ScanEye, Wallet } from "lucide-react";
 import Link from "next/link";
 import { ClaimsTable } from "../components/claims-table";
-import { claims, formatRepair } from "../lib/claims";
+import { formatRepair, type DashboardData } from "../lib/claims";
+import { readClaimsApi } from "../lib/claims-api";
 
-const count = (status: (typeof claims)[number]["status"]) =>
-  claims.filter((claim) => claim.status === status).length;
+export const dynamic = "force-dynamic";
 
 const cards = [
-  { label: "Total de sinistros", value: claims.length, icon: ClipboardList, tone: "teal", detail: "Todos os registros da carteira" },
-  { label: "Aguardando análise", value: count("Received"), icon: Clock3, tone: "blue", detail: "Sinistros recebidos" },
-  { label: "Com pendências", value: count("PendingDocumentation"), icon: FileClock, tone: "amber", detail: "Aguardam documentação" },
-  { label: "Em revisão humana", value: count("HumanReview"), icon: ScanEye, tone: "violet", detail: "Encaminhados ao regulador" },
-];
+  { label: "Total de sinistros", key: "total", icon: ClipboardList, tone: "teal", detail: "Todos os registros da carteira" },
+  { label: "Aguardando análise", key: "awaitingAnalysis", icon: Clock3, tone: "blue", detail: "Sinistros recebidos" },
+  { label: "Com pendências", key: "pendingDocumentation", icon: FileClock, tone: "amber", detail: "Aguardam documentação" },
+  { label: "Em revisão humana", key: "humanReview", icon: ScanEye, tone: "violet", detail: "Encaminhados ao regulador" },
+] as const;
 
-const dailyVolume = [12, 13, 14, 15, 16, 17, 18].map((day) => ({
-  label: String(day),
-  count: claims.filter((claim) => claim.receivedAt === `2026-12-${day}`).length,
-}));
-const ticks = [8, 6, 4, 2, 0];
-const repairTotal = claims.reduce((sum, claim) => sum + (claim.repairCents ?? 0), 0);
-const analysisTimes = claims.flatMap(({ analysisMinutes }) => analysisMinutes ?? []);
-const averageMinutes = Math.round(
-  analysisTimes.reduce((sum, minutes) => sum + minutes, 0) / analysisTimes.length,
-);
+const periodFormat = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" });
+const dayFormat = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", timeZone: "UTC" });
 
-export default function Dashboard() {
+export default async function Dashboard() {
+  const data = await readClaimsApi<DashboardData>("dashboard");
+  const days = data.dailyVolume.map(({ date, count }) => ({ date: new Date(date), count }));
+  const period = periodFormat.formatRange(days[0].date, days[days.length - 1].date);
+  const tickInterval = Math.max(1, Math.ceil(Math.max(...days.map(({ count }) => count)) / 4));
+  const ticks = [4, 3, 2, 1, 0].map((step) => step * tickInterval);
+  const average = data.averageAnalysisMinutes;
+
   return (
     <div className="page">
       <div className="page-heading">
@@ -32,15 +31,15 @@ export default function Dashboard() {
           <h1>Visão geral</h1>
           <p>Acompanhe a carteira de sinistros automotivos.</p>
         </div>
-        <span className="date-label"><CalendarDays size={16} aria-hidden="true" />12 a 18 de dezembro de 2026</span>
+        <span className="date-label"><CalendarDays size={16} aria-hidden="true" />{period}</span>
       </div>
 
       <section className="metrics" aria-label="Indicadores de sinistros">
-        {cards.map(({ label, value, icon: Icon, tone, detail }) => (
+        {cards.map(({ label, key, icon: Icon, tone, detail }) => (
           <article className="panel metric" key={label}>
             <span className="metric-icon" data-tone={tone}><Icon size={19} aria-hidden="true" /></span>
             <h2>{label}</h2>
-            <strong>{value}</strong>
+            <strong>{data[key]}</strong>
             <p>{detail}</p>
           </article>
         ))}
@@ -49,21 +48,21 @@ export default function Dashboard() {
       <div className="dashboard-grid">
         <section className="panel volume">
           <div className="section-heading">
-            <div><h2>Entradas por dia</h2><p>Sinistros recebidos entre 12 e 18 de dezembro</p></div>
+            <div><h2>Entradas por dia</h2><p>Volume de recebimentos nos sete dias exibidos</p></div>
             <span className="chart-legend"><i aria-hidden="true" />Recebidos</span>
           </div>
           <ul className="sr-only" aria-label="Sinistros recebidos por dia">
-            {dailyVolume.map((day) => <li key={day.label}>{day.label} de dezembro: {day.count}</li>)}
+            {days.map(({ date, count }) => <li key={date.toISOString()}>{periodFormat.format(date)}: {count}</li>)}
           </ul>
           <div className="chart" aria-hidden="true">
             <div className="chart-grid">
               {ticks.map((tick) => <div className="grid-line" key={tick}><span>{tick}</span></div>)}
             </div>
             <div className="chart-bars">
-              {dailyVolume.map((day) => (
-                <div className="chart-column" key={day.label}>
-                  <div className="chart-bar" style={{ height: `${(day.count / ticks[0]) * 100}%` }} title={`${day.label}/12: ${day.count} sinistros`} />
-                  <span>{day.label} dez</span>
+              {days.map(({ date, count }) => (
+                <div className="chart-column" key={date.toISOString()}>
+                  <div className="chart-bar" style={{ height: `${(count / ticks[0]) * 100}%` }} title={`${periodFormat.format(date)}: ${count} sinistros`} />
+                  <span>{dayFormat.format(date).replace(" de ", " ").replace(".", "")}</span>
                 </div>
               ))}
             </div>
@@ -74,13 +73,13 @@ export default function Dashboard() {
           <div className="section-heading"><h2>Indicadores operacionais</h2></div>
           <div className="operational-stat">
             <span className="metric-icon" data-tone="teal"><Wallet size={19} aria-hidden="true" /></span>
-            <div><h3>Reparos solicitados</h3><strong>{formatRepair(repairTotal)}</strong><p>Soma dos orçamentos informados</p></div>
+            <div><h3>Reparos solicitados</h3><strong>{formatRepair(data.repairTotalCents)}</strong><p>Soma dos orçamentos informados</p></div>
           </div>
           <div className="operational-stat">
             <span className="metric-icon" data-tone="blue"><Clock3 size={19} aria-hidden="true" /></span>
             <div>
               <h3>Tempo médio de análise</h3>
-              <strong>{Math.floor(averageMinutes / 60)} h {averageMinutes % 60} min</strong>
+              <strong>{average === null ? "Sem dados" : `${Math.floor(average / 60)} h ${average % 60} min`}</strong>
               <p>Entre análises concluídas</p>
             </div>
           </div>
@@ -92,7 +91,7 @@ export default function Dashboard() {
           <div><h2>Sinistros recentes</h2><p>Últimos registros recebidos na carteira</p></div>
           <Link className="outline-button" href="/sinistros">Ver todos <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
-        <ClaimsTable rows={claims.slice(0, 5)} />
+        <ClaimsTable rows={data.recentClaims} />
       </section>
     </div>
   );
