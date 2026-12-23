@@ -1,0 +1,25 @@
+# Decisões arquiteturais iniciais
+
+## Portal
+
+O monorepo aproxima documentação e histórico de versões. Frontend, backend e laboratório terão dependências e ciclos de execução próprios. Isso permite ensinar e avaliar os experimentos sem precisar subir o portal. O backend consumirá artefatos promovidos por contratos explícitos de entrada e saída.
+
+Next.js, TypeScript e Tailwind permitem validar primeiro o fluxo de consulta. As páginas compartilham os mocks tipados em `portal/frontend/lib/claims.ts`. Um orçamento ausente aparece como **Sem orçamento**, e valores em centavos inteiros evitam erro de arredondamento na soma. Os códigos dos seis status são estáveis. A interface usa rótulos em português. Busca, filtro e paginação operam no navegador sobre o conjunto fixo de demonstração.
+
+O dashboard conta `Received` como aguardando análise, `PendingDocumentation` como pendência e `HumanReview` como revisão humana. O valor de reparos soma os orçamentos informados. A média usa as durações registradas nos casos concluídos. As datas são dias civis da amostra e sua apresentação usa UTC para evitar deslocamento de dia entre servidores e navegadores.
+
+FastAPI e Pydantic entram com a API de leitura. PostgreSQL entra quando houver dados a persistir, e armazenamento de objetos entra com a gestão de evidências. O backend será a autoridade das transições, com decisão humana autenticada, justificativa e histórico para `Approved` e `Rejected`. A IA retorna recomendações, referências e evidências para revisão.
+
+## Laboratório e promoção
+
+As condições gerais da edição aplicável serão a referência contratual principal, em conjunto com o produto, os termos contratados e os endossos da apólice. O [manifesto de fontes candidatas](../lab/knowledge/contract-sources.json) registra a origem e a edição para permitir citações reproduzíveis. Segurados, veículos, apólices e acidentes usados no laboratório serão sintéticos.
+
+Separe cenários por família de caso para que variantes do mesmo cenário não apareçam em conjuntos diferentes. Use development para ajuste e validation para comparar candidatas e detectar regressões. Restrinja o held-out ao avaliador final, com a versão candidata congelada. Promova uma versão depois de passar pelos critérios documentados de qualidade, custo, latência e revisão humana, registrando Git commit, configuração, prompt, dataset e resultados.
+
+A interface de modelos entra quando houver um segundo provedor. Ela preservará contratos e regras do domínio ao trocar OpenAI por Bedrock. O Improver gera candidatas versionadas com justificativa. O responsável pela promoção aprova cada versão depois que os testes e as avaliações forem executados.
+
+## Operação futura
+
+O primeiro Compose contém o frontend. A trilha de AWS separa development, staging e production. A estimativa por ambiente e a autorização antecedem qualquer provisionamento pago. Em produção, a análise assíncrona usará SQS e um worker dedicado. A decisão humana continuará registrada no portal mesmo quando a recomendação for executada em outra tarefa.
+
+OpenTelemetry acompanhará o fluxo de análise com identificadores de execução, métricas e referências de cláusulas. Logs e traces devem omitir credenciais, documentos completos, dados pessoais desnecessários e raciocínios internos. A revisão e anonimização do feedback precedem sua inclusão em novos conjuntos de avaliação.

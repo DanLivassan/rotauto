@@ -1,0 +1,36 @@
+{
+  "manifest_version": 1,
+  "verified_on": "2026-12-22",
+  "sources": [
+    {
+      "id": "porto-auto-cg140-010126",
+      "publisher": "Porto Seguro",
+      "product": "Porto Seguro Auto",
+      "title": "Condições Gerais dos Seguros de Automóvel, RCF-V e APP",
+      "edition": "3402 – CG140 – 010126",
+      "publisher_applicability": {
+        "from": "2026-01-01",
+        "until": null,
+        "pdf_page": 54
+      },
+      "susep_process_as_printed": "15414.100.233/2004-59",
+      "url": "https://www.portoseguro.com.br/content/dam/documentos/condicoes_gerais/seguro_auto/2026/CG140-Porto-Seguro-3402.pdf",
+      "status": "candidate"
+    },
+    {
+      "id": "allianz-auto-2026-05",
+      "publisher": "Allianz Seguros S.A.",
+      "product": "Allianz Auto",
+      "title": "Condições Gerais do Segurado",
+      "edition": "05/2026",
+      "publisher_applicability": {
+        "from": "2026-05-20",
+        "until": null,
+        "pdf_page": 2
+      },
+      "susep_process_as_printed": "15414.002216/2004-57",
+      "url": "https://www.allianz.com.br/content/dam/onemarketing/iberolatam/allianz-br/doc-para-links/CG_AllianzAuto_0526.pdf",
+      "status": "candidate"
+    }
+  ]
+}

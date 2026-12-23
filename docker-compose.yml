@@ -1,0 +1,5 @@
+services:
+  frontend:
+    build: ./portal/frontend
+    ports:
+      - "${PORTAL_PORT:-3000}:3000"
