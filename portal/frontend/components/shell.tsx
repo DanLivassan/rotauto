@@ -12,7 +12,7 @@ const navigation = [
 
 export function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const current = navigation.find(({ href }) => href === pathname);
+  const current = navigation.find(({ href }) => href === pathname || (href !== "/" && pathname.startsWith(`${href}/`)));
 
   return (
     <>
@@ -25,7 +25,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <nav className="navigation" aria-label="Principal">
           <p className="nav-heading">OPERAÇÃO</p>
           {navigation.map(({ href, label, icon: Icon }) => (
-            <Link href={href} key={href} aria-current={pathname === href ? "page" : undefined}>
+            <Link href={href} key={href} aria-current={current?.href === href ? "page" : undefined}>
               <Icon size={18} aria-hidden="true" />
               {label}
             </Link>
@@ -39,7 +39,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <div className="workspace">
         <header className="topbar">
           <span>{current?.label ?? "Regulação Auto"}</span>
-          <span className="demo"><i aria-hidden="true" /> Dados simulados</span>
+          <span className="demo"><i aria-hidden="true" /> Demonstração</span>
         </header>
         <main id="conteudo" tabIndex={-1}>{children}</main>
       </div>

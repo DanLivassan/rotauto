@@ -1,6 +1,33 @@
+x-api-service: &api-service
+  build: ./portal/backend
+  environment:
+    DATABASE_URL: postgresql://eixo:eixo_dev@postgres:5432/eixo
+
 services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: eixo
+      POSTGRES_PASSWORD: eixo_dev
+      POSTGRES_DB: eixo
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "eixo", "-d", "eixo"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+  migrate:
+    <<: *api-service
+    command: ["/app/.venv/bin/python", "-m", "app.migrate", "--seed-demo"]
+    depends_on:
+      postgres:
+        condition: service_healthy
   backend:
-    build: ./portal/backend
+    <<: *api-service
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
       interval: 5s
@@ -15,3 +42,6 @@ services:
       CLAIMS_API_URL: http://backend:8000
     ports:
       - "${PORTAL_PORT:-3000}:3000"
+
+volumes:
+  postgres-data:
